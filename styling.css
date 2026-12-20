@@ -1,1 +1,6 @@
-
+table,th,td,tr
+{
+  border:solid;
+  border-width:2px;
+  border-color:#000000;
+}
