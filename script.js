@@ -1,8 +1,8 @@
 var DisplayFile="TableExample.json";
-var DisplayFileContents=fetch(DisplayFile);
+var DisplayFileContents=await fetch(DisplayFile);
 function OnUpdate()
 {
-  //redraw table
+  
 }
 function CompareFiles(DisplayFile,/*currebt file contents*/)
 {
