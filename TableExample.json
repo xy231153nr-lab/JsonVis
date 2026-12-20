@@ -1,13 +1,15 @@
-TABLE
 {
-  "header":
+"TABLE":
   {
-    "subheadingone":1,
-    "subheadingtwo":2,
-  },
-  "discriptor":
-  {
-    "subdiscriptorone":1,
-    "subdiscriptortwo":2,
+    "header":
+    {
+      "subheadingone":1,
+      "subheadingtwo":2,
+    },
+    "discriptor":
+    {
+      "subdiscriptorone":1,
+      "subdiscriptortwo":2,
+    }
   }
 }
