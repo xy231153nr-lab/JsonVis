@@ -1,8 +1,13 @@
 TABLE
 {
-  header:
+  "header":
   {
-    subheadingone,
-    subheadingtwo,
+    "subheadingone",
+    "subheadingtwo",
+  };
+  "discriptor":
+  {
+    "subdiscriptorone",
+    "subdiscriptortwo",
   };
 }
