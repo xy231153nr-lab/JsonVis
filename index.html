@@ -5,7 +5,12 @@
   </head>
   <body>
     <div class="left">
-      <!--json file contents display here-->
+      <input type="file" id="fileInput" accept=".json,application/json">
+      <div id="dropZone">or drop a .json file here</div>
+      <p id="error" role="alert"></p>
+      <pre id="raw">
+        <!-- json file contents display here -->
+      </pre>
     </div>
     <div class="right">
       <h1>
