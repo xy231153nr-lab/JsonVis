@@ -70,3 +70,6 @@ dropZone.addEventListener("drop",(e)=>{e.preventDefault();if(e.dataTransfer.file
 window.addEventListener("dragover",(e)=>e.preventDefault());
 window.addEventListener("drop",(e)=>e.preventDefault());
 saveBtn?.addEventListener("click",SaveFile);
+const webSave=document.getElementById("webSave");
+webSave.checked=Settings.WebSaveFile;
+webSave.addEventListener("change",()=>{SetSetting("WebSaveFile",webSave.checked);});
