@@ -1,30 +1,30 @@
-let DisplayFileName="TableExample.json";
+let DisplayFileName="";
 let DisplayFileContents=null;
 let WebSaveFile=false;
-const fileInput=document.getElementById("fileinput");
+const fileInput=document.getElementById("fileInput");
 const dropZone=document.getElementById("dropZone");
 const errorBox=document.getElementById("error");
 const rawBox=document.getElementById("raw");
+const saveBtn=document.getElementById("saveBtn");
 async function LoadFile(file)
 {
   errorBox.textContent="";
-  if(!file.name.endsWith(".json")&&file.type!=="application/json")
+  if(!file.name.toLowerCase().endsWith(".json")&&file.type!=="application/json")
   {
     errorBox.textContent="Please select or upload a json file";
     return;
   }
-  const text=await file.text();
   let parsed;
   try
   {
-    parsed=JSON.parse(text);
+    parsed=JSON.parse(await file.text());
   }
   catch(err)
   {
-    errorBox.textContent=`Invalid JSON in ${file.name}:${err.message}`;
+    errorBox.textContent=`Invalid JSON in ${file.name}: ${err.message}`;
     return;
   }
-  DisplayFileName=file.name
+  DisplayFileName=file.name;
   CompareFiles(DisplayFileContents,parsed);
 }
 function CompareFiles(oldContents,newContents)
@@ -39,10 +39,6 @@ function OnUpdate(newContents)
   DisplayFileContents=newContents;
   rawBox.textContent=JSON.stringify(newContents,null,2);
 }
-fileInput.addEventListener
-("change",()=>{if(fileInput.files[0])LoadFile(fileInput.files[0]);});
-dropZone.addEventListener("dragover",(e)=>e.preventDefault());
-dropZone.addEventListener("drop",(e)=>{e.preventDefault();if(e.dataTransfer.files[0])LoadFile(e.dataTransfer.files[0]);});
 function SaveFile()
 {
   if(DisplayFileContents===null)return;
@@ -68,3 +64,9 @@ function SaveFile()
     URL.revokeObjectURL(url);
   }
 }
+fileInput.addEventListener("change",()=>{if(fileInput.files[0])LoadFile(fileInput.files[0]);fileInput.value="";});
+dropZone.addEventListener("dragover",(e)=>e.preventDefault());
+dropZone.addEventListener("drop",(e)=>{e.preventDefault();if(e.dataTransfer.files[0])LoadFile(e.dataTransfer.files[0]);});
+window.addEventListener("dragover",(e)=>e.preventDefault());
+window.addEventListener("drop",(e)=>e.preventDefault());
+saveBtn?.addEventListener("click",SaveFile);
